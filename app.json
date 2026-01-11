@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "PulseX",
+    "slug": "pulsex",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pulsex.app",
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "PulseX needs access to your health data to track your fitness activities.",
+        "NSHealthUpdateUsageDescription": "PulseX needs permission to update your health data."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#000000"
+      },
+      "package": "com.pulsex.app",
+      "permissions": [
+        "android.permission.ACTIVITY_RECOGNITION",
+        "android.permission.FITNESS_ACTIVITY_READ",
+        "android.permission.FITNESS_ACTIVITY_WRITE",
+        "android.permission.FITNESS_BODY_READ",
+        "android.permission.FITNESS_BODY_WRITE",
+        "android.permission.FITNESS_LOCATION_READ",
+        "android.permission.FITNESS_LOCATION_WRITE",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SCHEDULE_EXACT_ALARM"
+      ],
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#ffffff"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "your-project-id"
+      }
+    }
+  }
+}

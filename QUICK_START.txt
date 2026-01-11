@@ -1,0 +1,42 @@
+===============================================
+  PulseX - Quick Start Guide
+===============================================
+
+TO RUN THE APP ON YOUR PHONE:
+
+Method 1: Double-Click (Easiest)
+---------------------------------
+Just double-click this file: run-on-phone.bat
+
+Method 2: PowerShell Command
+-----------------------------
+Open PowerShell in this folder and type:
+    .\run-on-phone.ps1
+
+Method 3: Command Prompt
+-------------------------
+Open Command Prompt here and type:
+    run-on-phone.bat
+
+WHAT IT DOES:
+1. Checks if your phone is connected
+2. Builds the Android app
+3. Installs it on your phone via USB
+4. Launches PulseX automatically
+
+FIRST TIME: Takes 5-10 minutes
+AFTER THAT: Only 30 seconds - 2 minutes
+
+REQUIREMENTS:
+- Phone connected via USB
+- USB Debugging enabled on phone
+- Same Wi-Fi network (optional, for updates)
+
+TROUBLESHOOTING:
+If script doesn't run, make sure:
+- PowerShell execution policy allows scripts
+- Or just double-click run-on-phone.bat
+
+===============================================
+
+

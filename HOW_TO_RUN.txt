@@ -1,0 +1,62 @@
+===============================================
+  HOW TO RUN PulseX ON YOUR PHONE
+===============================================
+
+EASIEST METHOD (Recommended):
+----------------------------
+1. Open Windows File Explorer
+2. Navigate to: D:\hellloooo app
+3. Double-click: run-on-phone.bat
+4. Wait for the script to complete (5-10 min first time)
+5. Check your phone - PulseX will be installed!
+
+
+ALTERNATIVE METHODS:
+-------------------
+
+Method 2: Command Prompt
+1. Open Command Prompt (cmd)
+2. Navigate to: cd "D:\hellloooo app"
+3. Type: run-on-phone.bat
+4. Press Enter
+
+Method 3: PowerShell
+1. Open PowerShell
+2. Navigate to: cd "D:\hellloooo app"
+3. Type: .\run-on-phone.ps1
+4. Press Enter
+
+Method 4: Direct Command
+In PowerShell or Command Prompt:
+   npx expo run:android --device
+
+
+WHAT TO EXPECT:
+-------------
+- Script checks your phone connection
+- Builds the Android app (5-10 min first time)
+- Installs on your phone via USB
+- App launches automatically
+- PulseX icon appears on your phone
+
+
+TROUBLESHOOTING:
+---------------
+If double-click doesn't work:
+- Right-click run-on-phone.bat
+- Select "Run as Administrator"
+
+If you see "Execution Policy" error:
+- Run PowerShell as Administrator
+- Type: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+- Press Y, then run script again
+
+If phone not detected:
+- Make sure USB debugging is enabled
+- Check USB cable connection
+- Run: adb devices (to check connection)
+
+
+===============================================
+
+

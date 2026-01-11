@@ -1,0 +1,111 @@
+pluginManagement {
+    def version = providers.exec {
+        commandLine("node", "-e", "console.log(require('react-native/package.json').version);")
+    }.standardOutput.asText.get().trim()
+    
+    def reactNativeMinor = version.split("-")[0].tokenize('.')[1].toInteger()
+    def reactNativePatch = version.split("-")[0].tokenize('.')[2].toInteger()
+
+    includeBuild(new File(["node", "--print", "require.resolve('@react-native/gradle-plugin/package.json')"].execute(null, rootDir).text.trim()).getParentFile().toString())
+    
+    // Skip react-settings-plugin if causing issues
+    try {
+        if(reactNativeMinor == 74 && reactNativePatch <= 3){
+            def reactSettingsPlugin = new File(rootDir, "react-settings-plugin")
+            if (reactSettingsPlugin.exists()) {
+                includeBuild("react-settings-plugin")
+            }
+        }
+    } catch (Exception e) {
+        println("Warning: Could not include react-settings-plugin: ${e.message}")
+    }
+}
+
+// Conditionally apply plugin to avoid build errors
+def getRNMinorVersion() {
+    try {
+        def version = providers.exec {
+            commandLine("node", "-e", "console.log(require('react-native/package.json').version);")
+        }.standardOutput.asText.get().trim()
+        return version.split("-")[0].tokenize('.')[1].toInteger()
+    } catch (Exception e) {
+        return 74 // Default fallback
+    }
+}
+
+def rnMinor = getRNMinorVersion()
+
+// Only apply plugin if RN >= 75, otherwise skip it to avoid cache issues
+if (rnMinor >= 75) {
+    plugins { 
+        id("com.facebook.react.settings") 
+    }
+    
+    extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
+        if (System.getenv('EXPO_UNSTABLE_CORE_AUTOLINKING') == '1') {
+            println('Using expo-modules-autolinking as core autolinking source')
+            def command = [
+                'node',
+                '--no-warnings',
+                '--eval',
+                'require(require.resolve(\'expo-modules-autolinking\', { paths: [require.resolve(\'expo/package.json\')] }))(process.argv.slice(1))',
+                'react-native-config',
+                '--json',
+                '--platform',
+                'android'
+            ].toList()
+            ex.autolinkLibrariesFromCommand(command)
+        } else {
+            ex.autolinkLibrariesFromCommand()
+        }
+    }
+} else {
+    // For RN < 75, skip the plugin to avoid build errors
+    println("Skipping React Settings plugin for React Native ${rnMinor}")
+}
+
+rootProject.name = 'PulseX'
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+    versionCatalogs {
+        reactAndroidLibs {
+            try {
+                from(files(new File(["node", "--print", "require.resolve('react-native/package.json')"].execute(null, rootDir).text.trim(), "../gradle/libs.versions.toml")))
+            } catch (Exception e) {
+                println("Warning: Could not load React Native version catalog: ${e.message}")
+            }
+        }
+    }
+}
+
+// Expo autolinking
+try {
+    apply from: new File(["node", "--print", "require.resolve('expo/package.json')"].execute(null, rootDir).text.trim(), "../scripts/autolinking.gradle");
+    useExpoModules()
+} catch (Exception e) {
+    println("Warning: Could not apply Expo autolinking: ${e.message}")
+}
+
+// React Native autolinking for older versions
+if (rnMinor < 75) {
+    try {
+        apply from: new File(["node", "--print", "require.resolve('@react-native-community/cli-platform-android/package.json', { paths: [require.resolve('react-native/package.json')] })"].execute(null, rootDir).text.trim(), "../native_modules.gradle");
+        applyNativeModulesSettingsGradle(settings)
+    } catch (Exception e) {
+        println("Warning: Could not apply native modules: ${e.message}")
+    }
+}
+
+include ':app'
+
+// Include React Native Gradle plugin
+try {
+    includeBuild(new File(["node", "--print", "require.resolve('@react-native/gradle-plugin/package.json', { paths: [require.resolve('react-native/package.json')] })"].execute(null, rootDir).text.trim()).getParentFile())
+} catch (Exception e) {
+    println("Warning: Could not include React Native Gradle plugin: ${e.message}")
+}
